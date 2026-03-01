@@ -1,0 +1,23 @@
+{
+  "currentAdventure": 1,
+  "currentScene": 1,
+  "scenes": [
+    {
+      "sceneNumber": 1,
+      "text": "You materialize on The Grid — an endless digital frontier stretching in every direction. Lines of luminescent code pulse beneath your feet like veins of light, carrying data streams to destinations unknown.\n\nAhead, three pathways branch from this junction node. To the north, a towering data spire crackles with energy, its peak lost in the digital sky. To the east, a darkened sector hums with a low, ominous frequency — whispers of rogue programs drift from its shadows. To the west, a bustling bazaar of subroutines flickers with neon signs advertising upgrades, patches, and black-market algorithms.\n\nA faint message scrolls across your vision: *\"Welcome to The Grid, Program. Choose your path. Every cycle matters.\"*",
+      "choices": [
+        { "id": 1, "text": "Head toward the data spire — its energy signature is too powerful to ignore" },
+        { "id": 2, "text": "Venture into the darkened sector — those whispers might hold answers" },
+        { "id": 3, "text": "Enter the subroutine bazaar — knowledge and tools could mean survival" }
+      ],
+      "chosenBy": "system",
+      "chosenOption": 0,
+      "timestamp": "2026-03-01T00:00:00.000Z"
+    }
+  ],
+  "totalLifetimeMoves": 0,
+  "completedAdventures": [],
+  "lastMoveTimestamp": "",
+  "movesToday": 0,
+  "lastMoveDate": ""
+}

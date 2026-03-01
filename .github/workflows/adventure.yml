@@ -1,0 +1,48 @@
+name: Adventure Move
+
+on:
+  issues:
+    types: [opened]
+
+concurrency:
+  group: adventure
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  process-move:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Process adventure move
+        run: npx tsx src/process-move.ts
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+          ISSUE_AUTHOR: ${{ github.event.issue.user.login }}
+
+      - name: Commit and push changes
+        run: |
+          git config user.name "the-grid-bot"
+          git config user.email "the-grid-bot@users.noreply.github.com"
+          git add state.json README.md ADVENTURE_LOG.md
+          git diff --staged --quiet && echo "No changes to commit" && exit 0
+          git commit -m "Adventure move by @${{ github.event.issue.user.login }}"
+          git push
